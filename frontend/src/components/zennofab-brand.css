@@ -1,0 +1,97 @@
+:root {
+  --zf-primary: #174d49;
+  --zf-secondary: #26b9aa;
+  --zf-accent: #50cb91;
+  --zf-wordmark: #102a2b;
+  --zf-fab: #07866c;
+  --zf-tagline: #536a64;
+}
+
+[data-theme="dark"],
+.dark,
+body.theme-dark {
+  --zf-primary: #d8fffa;
+  --zf-secondary: #26b9aa;
+  --zf-accent: #50cb91;
+  --zf-wordmark: #ffffff;
+  --zf-fab: #61dec0;
+  --zf-tagline: #c4dcd8;
+}
+
+.zf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--brand-size) * 0.24);
+  min-width: 0;
+  user-select: none;
+}
+
+.zf-brand-mark {
+  width: var(--brand-size);
+  height: auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.zf-ribbon-primary {
+  fill: var(--zf-primary);
+}
+
+.zf-ribbon-secondary {
+  fill: var(--zf-secondary);
+}
+
+.zf-ribbon-accent {
+  fill: var(--zf-accent);
+}
+
+.zf-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.zf-wordmark {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: calc(var(--brand-size) * 0.62);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--zf-wordmark);
+  white-space: nowrap;
+}
+
+.zf-wordmark span {
+  color: var(--zf-fab);
+}
+
+.zf-tagline {
+  margin-top: 4px;
+  font-size: calc(var(--brand-size) * 0.25);
+  font-weight: 500;
+  color: var(--zf-tagline);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+@keyframes zf-logo-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zf-brand-reveal {
+  animation: zf-logo-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zf-brand-reveal {
+    animation: none;
+  }
+}

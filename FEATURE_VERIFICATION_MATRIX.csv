@@ -1,0 +1,18 @@
+feature_area,edition_tiers,verification_method,evidence_artifact,status
+Official Z-Ribbon Brand Logo & Favicon,All (4 editions),Visual PNG inspection + Chrome DOM check,audit_after/*.png + favicon.svg + zenno/reports.py,VERIFIED
+Day / Dark / System Theme Resolution,All (4 editions),Chrome CDP attribute & matchMedia test + PNGs,audit_after/08_after_dark_theme_settings.png,VERIFIED
+4-Edition Hierarchy & Lossless Migration,BASIC / PRO / ULTRA PRO / ULTRA PRO MAX,Unit & API DB migration tests + Chrome switcher,tests/test_zennofab_v10_research.py,VERIFIED
+AC Energy Ledger & Single-Step Battery,BASIC+,Analytical Fixtures A-I + 189-test suite,bess/benchmarks_v10.py + TEST_REPORT.md,VERIFIED
+Battery Missing Configuration Required Gate,BASIC+,Chrome CDP before-dataset workflow verification,run_v10_audit_browser config_required_banner_ok,VERIFIED
+Universal CSV/XLSX/XLS/JSON/PDF Importer,BASIC+,V9 Defect suite + 35040-row workbook + API perf,ZENNO_V9_ANNUAL_DATASET_VALIDATION.md,VERIFIED
+HiGHS MILP Dispatch & Rolling Horizon,PRO+,Unit tests + PyPSA-LP clean-room check + 168h timing,test_zenno_backend.py + measure_perf,VERIFIED
+Decision Assurance (Wilson CI CVaR 4-Arm),ULTRA PRO / ULTRA PRO MAX,Unit tests + 1050 parametric suite + KaTeX UI,tests/test_zennofab_v10_research.py,VERIFIED
+Predictive Forecasting & Cell Health ML,ULTRA PRO+,Chronological leak-free unit tests,tests/test_zenno_predictive.py,VERIFIED
+Electro-Thermal Digital Twin & AC/DC/OPF Flow,ULTRA PRO / ULTRA PRO MAX,RK45 ODE comparator + Hybr NR cross-check,tests/test_zenno_digital_twin.py + test_zenno_spatial.py,VERIFIED
+Computational Job Manager (No Fake %),All (4 editions),API job insert verification + Reports tab Chrome test,audit_after/07_after_jobs_and_debugger.png,VERIFIED
+Math Debugger & Snapshot Timeline/Restore,All (4 editions),Unit/API trace verification + UI inspection,tests/test_zennofab_v10_research.py,VERIFIED
+Chart Controls (Reset CSV SVG PNG Fullscreen),All (4 editions),Page reload hydration + Chrome CSV toolbar check,run_v10_audit_browser chart_export_toolbar_ok,VERIFIED
+Autosave & WorkspaceErrorBoundary,All (4 editions),TypeScript + Vite build + React boundary wrap,frontend/src/App.tsx + ProjectsWorkspace.tsx,VERIFIED
+Beta Feedback Categorization & Privacy,All (4 editions),API consent=false stripping test + 7-category modal,tests/test_zennofab_v10_research.py,VERIFIED
+Public Hosted Mode Online Auth Gate,Hosted config (ZENNO_PUBLIC_MODE=1),403 offline rejection + 8/hr rate limit verification,test_audit_edition_migration_public_auth_and_benchmark_disclosure,PARTIALLY_VERIFIED_INFRA_BLOCKED
+External PyPSA/PyBaMM/MATPOWER Package Exec,Out of default minimal deps,Clean-room SciPy/NumPy analytical comparators only,bess/benchmarks_v10.py + KNOWN_ISSUES.md,UNAVAILABLE_BY_MINIMAL_DEPS_POLICY

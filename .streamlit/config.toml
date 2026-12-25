@@ -1,0 +1,26 @@
+[server]
+address = "127.0.0.1"
+headless = true
+maxUploadSize = 8
+enableCORS = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#00865A"
+backgroundColor = "#F2F3F8"
+secondaryBackgroundColor = "#e9ebf4"
+textColor = "#101827"
+font = "sans serif"
+
+[theme.sidebar]
+primaryColor = "#6ee7b7"
+backgroundColor = "#082D30"
+secondaryBackgroundColor = "#124044"
+textColor = "#f1f7f3"

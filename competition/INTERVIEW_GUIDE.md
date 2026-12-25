@@ -1,0 +1,14 @@
+# Interview guide
+
+1. **What problem does the project solve?** A battery schedule can look economical in a forecast and fail when site load rises. The workstation tests battery schedules under the same constraints and shows the feasibility and cost consequences of forecast errors.
+2. **What are kW and kWh?** Power in kW is the rate. Energy in kWh is that rate multiplied by time. Four kW for 15 minutes is 1 kWh.
+3. **How do SOC and SOH differ?** SOC says how full currently available storage is. SOH sets how much energy the battery can hold relative to its nominal rating. A nominal 100 kWh battery modeled at 60% SOH has 60 kWh available before applying its operating SOC window.
+4. **Why does charging have a negative sign?** Battery AC power is defined positive when the battery supplies the site. A charge takes power from the site.
+5. **Where does energy go when the site cannot export?** The simulator first accounts for demand and the prescribed battery transfer. It curtails surplus solar when the export limit is reached and flags unmet load or unmet charge rather than assuming a hidden supply.
+6. **Why check terminal SOC?** Leaving the battery empty can make one study window look cheaper simply by consuming previously stored energy. Equal starting and ending storage makes the comparison fair when claiming savings.
+7. **How do the scheduling methods differ?** Fixed robust dispatch commits to one battery trajectory for declared design scenarios. Adaptive dispatch uses observations from completed intervals and can revise the future sequence. The hindsight schedule is an upper-bound benchmark on modeled opportunity.
+8. **What are VaR and CVaR?** At 80%, VaR is a cost quantile. CVaR describes the average cost in the worst 20% under the declared sample and tail rule. In this sprint the robust schedule had a favorable paired average with an unfavorable paired upper tail.
+9. **How does the project prevent ML leakage?** Each cell belongs to only one split. The inputs for a forecast use observations and throughput already available when it is made. Ridge selection uses a separate validation set.
+10. **Can the model predict the pack's remaining life?** The evidence supports laboratory next-checkup capacity for the tested cohort. Pack energy retention, replacement time and remaining useful life require additional field validation.
+11. **What changes under the partial MSEDCL tariff?** The model estimates the documented import components. The final study served 61/100 adaptive and 84/100 robust draws under those assumptions, below the 90% requirement. An actual bill also needs the contractual and monthly billing details.
+12. **How would you verify a result?** Save the input configuration, rerun the same edition and seed, compare the ledger and the reported denominators, and review the failing periods. Check the results against the independent examples in the scientific audit.

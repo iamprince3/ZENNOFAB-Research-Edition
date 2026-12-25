@@ -1,0 +1,102 @@
+{
+  "product": "ZENNOFAB",
+  "tagline": "Intelligence Beyond Energy",
+  "version": "10.0.0",
+  "branch": "zenno-migration",
+  "pre_audit_checkpoint": "89effd3fea91f385c587ad750bad6c74dbc2b9e2",
+  "release_gate_classification": "Academic Research Beta Candidate",
+  "overall_readiness_percentage_omitted_intentionally": true,
+  "environment": {
+    "os": "Windows 11 x64",
+    "python": "3.14.7",
+    "node": "v24.20.0",
+    "npm": "11.19.0",
+    "solver_backend": "SciPy 1.18.1 HiGHS (CPU)"
+  },
+  "editions_approved": [
+    "BASIC",
+    "PRO",
+    "ULTRA PRO",
+    "ULTRA PRO MAX"
+  ],
+  "verification_gates": {
+    "unittest_suite": {
+      "command": "python -m unittest discover -s tests -v",
+      "passed": 189,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 59.110,
+      "status": "PASS"
+    },
+    "v10_parametric_suite": {
+      "artifact": "ZENNOFAB_V10_1000_PLUS_TESTS.csv",
+      "passed": 1050,
+      "total": 1050,
+      "duration_ms": 194.75,
+      "status": "PASS"
+    },
+    "analytical_fixtures_section_33": {
+      "module": "bess/benchmarks_v10.py",
+      "passed": 13,
+      "total": 13,
+      "fixture_j_isolation": "PASS",
+      "status": "PASS"
+    },
+    "clean_room_comparators_section_34": {
+      "module": "bess/benchmarks_v10.py",
+      "comparator_type": "clean_room_scipy_analytical_reference",
+      "direct_external_library_executed": false,
+      "comparators": [
+        "PyPSA-Equivalent Storage LP Reference",
+        "PyBaMM-Equivalent Thevenin 1RC ODE Reference",
+        "MATPOWER-Equivalent AC Nodal Power Flow Consistency",
+        "SAM-Equivalent Lifecycle Cashflow NPV/IRR Reference",
+        "QuESt-Equivalent Arbitrage Non-Negative Value Check"
+      ],
+      "passed": 5,
+      "total": 5,
+      "status": "PASS"
+    },
+    "frontend_production_build": {
+      "command": "cd frontend; npx tsc --noEmit; npm run build",
+      "modules_transformed": 3255,
+      "build_duration_seconds": 1.98,
+      "entry_js_kb": 100.84,
+      "status": "PASS"
+    },
+    "chrome_cdp_audit": {
+      "marker": "V10_AUDIT_BROWSER_ALL_PASSED",
+      "edition_nav_counts": {
+        "BASIC": 6,
+        "PRO": 9,
+        "ULTRA PRO": 12,
+        "ULTRA PRO MAX": 13
+      },
+      "has_unintended_5tier": false,
+      "desktop_overflow_widths_checked": [1280, 1440, 1536, 1920],
+      "mobile_412_overflow": false,
+      "themes_verified": ["day", "dark", "system"],
+      "console_errors": 0,
+      "js_exceptions": 0,
+      "http_500s": 0,
+      "status": "PASS"
+    },
+    "performance_measured": {
+      "backend_startup_ms": 4090.85,
+      "initial_page_ready_ms": 1315.76,
+      "server_working_set_mb": 272.34,
+      "import_168h_ms": 38.51,
+      "simulate_168h_ms": 192.95,
+      "dispatch_milp_168h_ms": 859.69,
+      "assurance_20scen_ms": 2278.65
+    }
+  },
+  "defects_resolved_count": 10,
+  "unresolved_blockers": [
+    "Hosted SMTP passwordless credentials not provisioned (returns HTTP 503 cleanly)",
+    "Managed cloud PostgreSQL cluster + HTTPS TLS reverse proxy not provisioned (deploy/ templates ready)",
+    "Formal third-party security penetration test not yet performed",
+    "External simulators (PyPSA, PyBaMM, MATPOWER, PySAM) not installed under minimal-deps AGENTS.md policy"
+  ]
+}

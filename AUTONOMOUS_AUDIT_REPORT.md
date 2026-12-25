@@ -1,0 +1,21 @@
+# ZENNOFAB V10 — Autonomous Audit, Brand Correction & Release Verification Report
+
+- **Repository**: `bess-decision-reliability-engine` (`branch: zenno-migration`)
+- **Pre-Audit Checkpoint**: `checkpoint/pre-v10-audit` (`89effd3`)
+- **Release Gate Classification**: **Academic Research Beta Candidate** *(Not declared public production-ready pending external SMTP/PostgreSQL/HTTPS provisioning and independent third-party penetration testing.)*
+
+## 1. Executive Summary of Findings & Corrections
+
+An end-to-end audit across backend engines, REST APIs, database migrations, authentication, React UI workspaces, visual branding, and browser/viewport state identified **10 concrete defects (`AUD-01` through `AUD-10`)**, all reproduced, repaired, and verified:
+
+1. **Approved Brand Identity Correction (`AUD-01`)**: Replaced the legacy hexagonal `18 4H46` SVG logo across `ZennofabLogo.tsx`, `ZennoLogo.tsx`, `frontend/public/favicon.svg`, `zenno/reports.py` HTML headers, and removed legacy hexagonal/circular canvas rings from `CinematicIntro.tsx`. Applied Light (`#174D49`, `#26B9AA`, `#50CB91`, `#102A2B`, `#07866C`, `#F8FAF9`) and Dark (`#D8FFFA`, `#26B9AA`, `#50CB91`, `#FFFFFF`, `#61DEC0`, `#071D25`) tokens cleanly across Day, Dark, and System themes. *(Note: no binary reference image file was attached in the request, so the master vector specification provided in Prompt Section 4 was implemented verbatim and inspected across rendered screenshots.)*
+2. **Restored Approved 4 Engineering Editions (`AUD-02`)**: Removed the unintended 5-edition `ADVANCED`/`PRO MAX` tiers and restored **Basic**, **Pro**, **Ultra Pro**, and **Ultra Pro Max** across `zenno/editions.py`, `zenno/db.py`, `frontend/`, and test suites, with lossless automatic migration (`ADVANCED -> PRO`, `ULTRA -> ULTRA PRO`, `PRO MAX -> ULTRA PRO MAX`).
+3. **Reload Result Hydration (`AUD-03`)**: Fixed blank simulation/optimization views after full browser reload (`api_get_project` summary projection previously omitted `result` JSON; `SimulationWorkspace` and `OptimizationWorkspace` now hydrate persisted run results via `api.getAnalysis`).
+4. **Computational Job Manager (`AUD-04`)**: Connected `_save_analysis` to persist real job records in `analysis_jobs` (`status`, `records_processed`, `elapsed_ms`, `spec_hash`, `result_analysis_id`) and exposed the live Computational Job Manager panel inside `CompletenessPanels.tsx` without fabricated progress percentages.
+5. **Intelligent Workflow Readiness (`AUD-05`)**: Stopped marking missing-battery projects as plain `READY`; added `Battery Configuration Required` warning + `Configure Battery` CTA + `Run Battery-Free Baseline` flow in `SimulationWorkspace`, and prevented recommending `Reports` when zero valid completed analyses exist.
+6. **Day / Dark / System Theme Mode (`AUD-06`)**: Added full `"day" | "dark" | "system"` theme resolution (`matchMedia("(prefers-color-scheme: dark)")`), syncing `data-theme`, `.dark`, and `.theme-dark`.
+7. **Public Hosted Online Auth Gate & Rate Limiting (`AUD-07`)**: Added `is_public_hosted_mode()` (`ZENNO_PUBLIC_MODE=1` / `BESS_MODE=hosted`) rejecting offline local profile creation/login (`HTTP 403`) and hiding local login UI bypasses, plus an 8/hour per-email OTP rate limit.
+8. **Workspace Resilience & Chart Controls (`AUD-08`)**: Added `WorkspaceErrorBoundary` around lazy workspaces, debounced metadata autosave + Undo Draft in `ProjectsWorkspace`, and `Reset` / `CSV` / `SVG` / `PNG` / `Fullscreen` toolbar buttons in `PlotlyChart`.
+9. **Health Check & Clean-Room Comparator Disclosures (`AUD-09`, `AUD-10`)**: Updated `launch_zenno.ps1` health detection for `ZENNOFAB`, added `direct_external_library_executed = False` disclosure to `bess/benchmarks_v10.py`, cleaned leftover `ZENNO 9.0` strings/literal backticks, and replaced raw `<pre>` primary Debugger blocks with structured summary cards + collapsible JSON.
+
+See [`DEFECT_REGISTRY.csv`](DEFECT_REGISTRY.csv), [`MATHEMATICAL_VERIFICATION.md`](MATHEMATICAL_VERIFICATION.md), [`FEATURE_VERIFICATION_MATRIX.csv`](FEATURE_VERIFICATION_MATRIX.csv), [`BROWSER_TEST_REPORT.md`](BROWSER_TEST_REPORT.md), [`PERFORMANCE_REPORT.md`](PERFORMANCE_REPORT.md), and [`RELEASE_EVIDENCE.json`](RELEASE_EVIDENCE.json).

@@ -1,0 +1,12 @@
+-r requirements-ml.txt
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-multipart==0.0.32
+matplotlib==3.11.1
+pillow==11.3.0
+openpyxl==3.1.5
+python-docx==1.2.0
+python-pptx==1.0.2
+reportlab==4.4.10

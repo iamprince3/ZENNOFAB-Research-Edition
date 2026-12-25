@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/raw/
+data/processed/
+.zenno_data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+work/
